@@ -6,26 +6,24 @@
     <title>Class X Pre-Board Command Center</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #121214;
-            --bg-surface: #1a1a1e;
-            --bg-surface-hover: #222226;
-            --text-primary: #f0f0f2;
-            --text-secondary: #9a9aa3;
-            --text-tertiary: #6b6b73;
-            --border-subtle: #2a2a30;
-            --border-focus: #4a4a55;
+            --bg-base: #0a0a0c;
+            --bg-surface: #141417;
+            --bg-surface-hover: #1c1c21;
+            --text-primary: #ececf1;
+            --text-secondary: #8b8b96;
+            --text-tertiary: #5c5c66;
+            --border-subtle: #26262b;
+            --border-focus: #3f3f46;
             --accent-gold: #c9a962;
-            --accent-gold-dim: rgba(201, 169, 98, 0.15);
             --accent-green: #5a9e6f;
-            --accent-green-dim: rgba(90, 158, 111, 0.15);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --font-display: 'Fraunces', serif;
-            --font-body: 'DM Sans', sans-serif;
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
         }
 
@@ -40,12 +38,12 @@
             background-color: var(--bg-base);
             color: var(--text-primary);
             min-height: 100vh;
-            padding: 32px 24px;
+            padding: 24px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             -webkit-font-smoothing: antialiased;
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
         ::-webkit-scrollbar {
@@ -65,12 +63,12 @@
         /* Header */
         header {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1200px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            margin-bottom: 40px;
-            padding-bottom: 24px;
+            gap: 6px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
             border-bottom: 1px solid var(--border-subtle);
         }
 
@@ -83,12 +81,12 @@
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .logo-mark {
-            width: 36px;
-            height: 36px;
+            width: 32px;
+            height: 32px;
             background: var(--text-primary);
             color: var(--bg-base);
             border-radius: var(--radius-sm);
@@ -97,12 +95,12 @@
             justify-content: center;
             font-family: var(--font-display);
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
         }
 
         h1 {
             font-family: var(--font-display);
-            font-size: 1.75rem;
+            font-size: 1.5rem;
             font-weight: 600;
             letter-spacing: -0.02em;
             color: var(--text-primary);
@@ -110,9 +108,9 @@
 
         .header-meta {
             display: flex;
-            gap: 24px;
+            gap: 20px;
             font-family: var(--font-mono);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: var(--text-secondary);
         }
 
@@ -129,20 +127,20 @@
             background: var(--accent-green);
         }
 
-        /* Dashboard Grid */
+        /* Dashboard Grid - 2 columns for compactness */
         .dashboard-grid {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1200px;
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 24px;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
         }
 
         .panel {
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 24px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             transition: border-color 0.2s ease;
@@ -152,16 +150,20 @@
             border-color: var(--border-focus);
         }
 
+        .panel-full {
+            grid-column: 1 / -1;
+        }
+
         .panel-header {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 4px;
+            gap: 10px;
+            margin-bottom: 2px;
         }
 
         .panel-header svg {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             stroke: var(--text-secondary);
             fill: none;
             stroke-width: 1.5;
@@ -169,48 +171,48 @@
 
         h2 {
             font-family: var(--font-display);
-            font-size: 1.25rem;
+            font-size: 1.1rem;
             font-weight: 600;
             color: var(--text-primary);
         }
 
         .panel-desc {
-            font-size: 0.875rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         /* Progress Bars */
         .progress-group {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 14px;
         }
 
         .progress-item {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
         }
         
         .progress-label {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            font-size: 0.875rem;
+            font-size: 0.8rem;
             font-weight: 500;
         }
 
         .progress-label .percentage {
             font-family: var(--font-mono);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: var(--text-secondary);
         }
 
         .progress-bar-bg {
             background: var(--bg-base);
-            border-radius: 4px;
-            height: 6px;
+            border-radius: 2px;
+            height: 5px;
             overflow: hidden;
             border: 1px solid var(--border-subtle);
         }
@@ -219,11 +221,11 @@
             height: 100%;
             background: var(--text-primary);
             width: 0%;
-            border-radius: 4px;
+            border-radius: 2px;
             transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* Subject Accordions */
+        /* Subject Accordions - Compact */
         .subject-section {
             border-bottom: 1px solid var(--border-subtle);
         }
@@ -236,7 +238,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 16px 0;
+            padding: 12px 0;
             cursor: pointer;
             user-select: none;
             transition: opacity 0.2s ease;
@@ -247,26 +249,26 @@
         }
 
         .subject-title {
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: var(--text-primary);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .subject-progress-mini {
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: var(--text-tertiary);
             background: var(--bg-base);
-            padding: 2px 8px;
-            border-radius: 4px;
+            padding: 1px 6px;
+            border-radius: 3px;
         }
 
         .accordion-icon {
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             stroke: var(--text-tertiary);
             fill: none;
             stroke-width: 2;
@@ -284,21 +286,21 @@
         }
 
         .subject-section.open .subject-content {
-            max-height: 2000px; /* Large enough to fit content */
+            max-height: 2500px;
         }
 
         .chapter-list {
-            padding: 0 0 16px 0;
+            padding: 0 0 12px 0;
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 1px;
         }
 
         .chapter-item {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
-            padding: 8px 8px 8px 12px;
+            gap: 8px;
+            padding: 6px 6px 6px 10px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             transition: background 0.15s ease;
@@ -310,14 +312,14 @@
 
         .chapter-item input[type="checkbox"] {
             appearance: none;
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border: 1.5px solid var(--text-tertiary);
-            border-radius: 4px;
+            border-radius: 3px;
             cursor: pointer;
             position: relative;
             flex-shrink: 0;
-            margin-top: 3px;
+            margin-top: 2px;
             transition: all 0.2s ease;
         }
 
@@ -330,20 +332,20 @@
             content: '';
             position: absolute;
             top: 1px;
-            left: 4px;
-            width: 3px;
-            height: 7px;
+            left: 3px;
+            width: 2px;
+            height: 6px;
             border: solid var(--bg-base);
-            border-width: 0 2px 2px 0;
+            border-width: 0 1.5px 1.5px 0;
             transform: rotate(45deg);
         }
 
         .chapter-item label {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
             cursor: pointer;
             transition: color 0.2s ease;
-            line-height: 1.5;
+            line-height: 1.4;
         }
 
         .chapter-item input[type="checkbox"]:checked + label {
@@ -351,50 +353,50 @@
             color: var(--text-tertiary);
         }
 
-        /* Strategy Cards */
+        /* Strategy Cards - Compact */
         .strategy-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-top: 16px;
+            gap: 12px;
+            margin-top: 12px;
         }
 
         .strategy-card {
             background: var(--bg-base);
             border: 1px solid var(--border-subtle);
             border-left: 2px solid var(--accent-gold);
-            padding: 16px;
+            padding: 12px;
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
         }
 
         .strategy-card h4 {
-            font-size: 0.9rem;
-            margin-bottom: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 2px;
             color: var(--text-primary);
         }
 
         .strategy-card p {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: var(--text-secondary);
-            line-height: 1.5;
+            line-height: 1.4;
         }
 
-        /* Links Section */
+        /* Links Section - Compact */
         .input-group {
             display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 8px;
+            margin-bottom: 12px;
         }
 
         input[type="text"], input[type="url"] {
             flex: 1;
-            padding: 10px 14px;
+            padding: 8px 12px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border-subtle);
             background: var(--bg-base);
             color: var(--text-primary);
             font-family: var(--font-body);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             outline: none;
             transition: border-color 0.2s ease;
             min-width: 0;
@@ -408,12 +410,12 @@
             background: var(--text-primary);
             color: var(--bg-base);
             border: none;
-            padding: 10px 20px;
+            padding: 8px 16px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             font-weight: 600;
             font-family: var(--font-body);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             transition: opacity 0.2s ease;
             white-space: nowrap;
         }
@@ -426,7 +428,7 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
 
         .link-list li {
@@ -434,7 +436,7 @@
             justify-content: space-between;
             align-items: center;
             background: var(--bg-base);
-            padding: 10px 14px;
+            padding: 8px 12px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border-subtle);
         }
@@ -442,11 +444,11 @@
         .link-list a {
             color: var(--text-primary);
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 500;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .link-list a:hover {
@@ -457,9 +459,9 @@
             background: transparent;
             color: #ef4444;
             border: none;
-            padding: 4px;
+            padding: 2px;
             cursor: pointer;
-            border-radius: 4px;
+            border-radius: 3px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -470,8 +472,8 @@
         }
 
         .delete-btn svg {
-            width: 14px;
-            height: 14px;
+            width: 12px;
+            height: 12px;
             stroke: currentColor;
             fill: none;
             stroke-width: 2;
@@ -479,6 +481,9 @@
 
         /* Responsive Design */
         @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
             .strategy-grid {
                 grid-template-columns: 1fr;
             }
@@ -489,16 +494,16 @@
                 padding: 16px;
             }
             header {
-                margin-bottom: 24px;
+                margin-bottom: 20px;
             }
             .header-top {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 12px;
+                gap: 8px;
             }
             .header-meta {
                 flex-direction: column;
-                gap: 4px;
+                gap: 2px;
             }
             .input-group {
                 flex-direction: column;
@@ -532,7 +537,7 @@
                 <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
                 <h2>Revision Progress</h2>
             </div>
-            <p class="panel-desc">Auto-calculated from your chapter checklists below.</p>
+            <p class="panel-desc">Auto-calculated from your chapter checklists.</p>
             
             <div class="progress-group">
                 <div class="progress-item">
@@ -551,6 +556,10 @@
                     <div class="progress-label"><span>Artificial Intelligence</span> <span class="percentage" id="pct-ai">0%</span></div>
                     <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-ai"></div></div>
                 </div>
+                <div class="progress-item">
+                    <div class="progress-label"><span>Science</span> <span class="percentage" id="pct-sci">0%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-sci"></div></div>
+                </div>
             </div>
         </div>
 
@@ -568,7 +577,7 @@
         </div>
 
         <!-- 3. Strategy Room -->
-        <div class="panel">
+        <div class="panel panel-full">
             <div class="panel-header">
                 <svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                 <h2>Execution Strategy</h2>
@@ -594,7 +603,7 @@
         </div>
 
         <!-- 4. Study Links -->
-        <div class="panel">
+        <div class="panel panel-full">
             <div class="panel-header">
                 <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 <h2>Resource Library</h2>
@@ -714,6 +723,35 @@
                         ]
                     }
                 ]
+            },
+            sci: {
+                name: "Science",
+                books: [
+                    {
+                        title: "Unit I: Chemical Substances - Nature and Behaviour",
+                        chapters: [
+                            "Chapter 1: Chemical Reactions and Equations", "Chapter 2: Acids, Bases and Salts", "Chapter 3: Metals and Non-metals", "Chapter 4: Carbon and its Compounds"
+                        ]
+                    },
+                    {
+                        title: "Unit II: World of Living",
+                        chapters: [
+                            "Chapter 5: Life Processes", "Chapter 6: Control and Coordination", "Chapter 7: Reproduction", "Chapter 8: Heredity and Evolution"
+                        ]
+                    },
+                    {
+                        title: "Unit III & IV: Physics Focus",
+                        chapters: [
+                            "Chapter 9: Light - Reflection and Refraction", "Chapter 10: The Human Eye and the Colourful World", "Chapter 11: Electricity", "Chapter 12: Magnetic Effects of Electric Current"
+                        ]
+                    },
+                    {
+                        title: "Unit V: Natural Resources",
+                        chapters: [
+                            "Chapter 13: Our Environment"
+                        ]
+                    }
+                ]
             }
         };
 
@@ -722,13 +760,13 @@
         ];
 
         // Load state
-        let state = JSON.parse(localStorage.getItem('preboardTrackerV3')) || {
-            progress: { hindi: [], eng: [], sst: [], ai: [] },
+        let state = JSON.parse(localStorage.getItem('preboardTrackerV4')) || {
+            progress: { hindi: [], eng: [], sst: [], ai: [], sci: [] },
             links: defaultLinks
         };
 
         function saveState() {
-            localStorage.setItem('preboardTrackerV3', JSON.stringify(state));
+            localStorage.setItem('preboardTrackerV4', JSON.stringify(state));
         }
 
         // --- Render Functions ---
@@ -764,11 +802,11 @@
                 sub.books.forEach(book => {
                     // Book Title
                     const bookTitle = document.createElement('div');
-                    bookTitle.style.fontSize = '0.75rem';
+                    bookTitle.style.fontSize = '0.7rem';
                     bookTitle.style.fontWeight = '700';
                     bookTitle.style.color = 'var(--text-tertiary)';
-                    bookTitle.style.marginTop = '12px';
-                    bookTitle.style.marginBottom = '4px';
+                    bookTitle.style.marginTop = '8px';
+                    bookTitle.style.marginBottom = '2px';
                     bookTitle.style.textTransform = 'uppercase';
                     bookTitle.style.letterSpacing = '0.05em';
                     bookTitle.innerText = book.title;
@@ -815,7 +853,7 @@
             list.innerHTML = '';
             
             if (state.links.length === 0) {
-                list.innerHTML = '<li style="justify-content:center; color:var(--text-tertiary); font-size:0.8rem; border-style:dashed;">No resources saved yet.</li>';
+                list.innerHTML = '<li style="justify-content:center; color:var(--text-tertiary); font-size:0.75rem; border-style:dashed;">No resources saved yet.</li>';
                 return;
             }
 
@@ -823,7 +861,7 @@
                 const li = document.createElement('li');
                 li.innerHTML = `
                     <a href="${link.url}" target="_blank">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                         ${link.name}
                     </a>
                     <button class="delete-btn" onclick="deleteLink('${link.id}')" title="Delete">
