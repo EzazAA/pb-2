@@ -3,166 +3,450 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CBSE Pre-Board Command Center</title>
+    <title>Class X Pre-Board Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #121212;
-            --panel-bg: #1e1e1e;
-            --text-main: #e0e0e0;
-            --text-muted: #a0a0a0;
-            --accent: #bb86fc;
-            --accent-hover: #9a67ea;
-            --success: #03dac6;
-            --border: #333;
+            --bg-base: #121214;
+            --bg-surface: #1a1a1e;
+            --bg-surface-hover: #222226;
+            --text-primary: #f0f0f2;
+            --text-secondary: #9a9aa3;
+            --text-tertiary: #6b6b73;
+            --border-subtle: #2a2a30;
+            --border-focus: #4a4a55;
+            --accent-gold: #c9a962;
+            --accent-gold-dim: rgba(201, 169, 98, 0.15);
+            --accent-green: #5a9e6f;
+            --accent-green-dim: rgba(90, 158, 111, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
+            font-family: var(--font-body);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-subtle);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--border-focus);
+        }
+
+        /* Header */
+        header {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            background: var(--text-primary);
+            color: var(--bg-base);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 24px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-green);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease;
+        }
+
+        .panel:hover {
+            border-color: var(--border-focus);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .panel-header svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-secondary);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .panel-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* Progress Bars */
+        .progress-group {
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        h1, h2, h3 {
-            margin-top: 0;
-            color: var(--accent);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .panel {
-            background-color: var(--panel-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
-
-        .full-width {
-            grid-column: 1 / -1;
-        }
-
-        /* Progress Bars */
         .progress-item {
-            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
         
         .progress-label {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 5px;
-            font-size: 0.9em;
+            align-items: baseline;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .progress-label .percentage {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
         }
 
         .progress-bar-bg {
-            background-color: #333;
-            border-radius: 8px;
-            height: 12px;
+            background: var(--bg-base);
+            border-radius: 4px;
+            height: 6px;
             overflow: hidden;
+            border: 1px solid var(--border-subtle);
         }
 
         .progress-bar-fill {
             height: 100%;
-            background-color: var(--success);
+            background: var(--text-primary);
             width: 0%;
-            transition: width 0.3s ease;
+            border-radius: 4px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* Checklists */
-        .checklist-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border);
+        /* Subject Accordions */
+        .subject-section {
+            border-bottom: 1px solid var(--border-subtle);
         }
 
-        .checklist-item:last-child {
+        .subject-section:last-child {
             border-bottom: none;
         }
 
-        input[type="checkbox"] {
-            accent-color: var(--accent);
-            width: 18px;
-            height: 18px;
+        .subject-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
             cursor: pointer;
+            user-select: none;
+            transition: opacity 0.2s ease;
         }
 
-        .date-badge {
-            background-color: var(--accent);
-            color: #000;
+        .subject-header:hover {
+            opacity: 0.8;
+        }
+
+        .subject-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subject-progress-mini {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            background: var(--bg-base);
             padding: 2px 8px;
             border-radius: 4px;
-            font-size: 0.8em;
-            font-weight: bold;
-            margin-right: 10px;
         }
 
-        /* Links & Forms */
+        .accordion-icon {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-tertiary);
+            fill: none;
+            stroke-width: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .subject-section.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .subject-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .subject-section.open .subject-content {
+            max-height: 2000px; /* Large enough to fit content */
+        }
+
+        .chapter-list {
+            padding: 0 0 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .chapter-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 8px 8px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .chapter-item:hover {
+            background: var(--bg-surface-hover);
+        }
+
+        .chapter-item input[type="checkbox"] {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid var(--text-tertiary);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            margin-top: 3px;
+            transition: all 0.2s ease;
+        }
+
+        .chapter-item input[type="checkbox"]:checked {
+            background-color: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .chapter-item input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 1px;
+            left: 4px;
+            width: 3px;
+            height: 7px;
+            border: solid var(--bg-base);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .chapter-item label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.2s ease;
+            line-height: 1.5;
+        }
+
+        .chapter-item input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            color: var(--text-tertiary);
+        }
+
+        /* Strategy Cards */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .strategy-card {
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-left: 2px solid var(--accent-gold);
+            padding: 16px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .strategy-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .strategy-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Links Section */
         .input-group {
             display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
+            gap: 12px;
+            margin-bottom: 16px;
         }
 
-        input[type="text"], input[type="url"], select {
+        input[type="text"], input[type="url"] {
             flex: 1;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background-color: #2c2c2c;
-            color: white;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-base);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
             outline: none;
+            transition: border-color 0.2s ease;
+            min-width: 0;
         }
 
-        input:focus, select:focus {
-            border-color: var(--accent);
+        input:focus {
+            border-color: var(--border-focus);
         }
 
         button {
-            background-color: var(--accent);
-            color: #000;
+            background: var(--text-primary);
+            color: var(--bg-base);
             border: none;
-            padding: 10px 15px;
-            border-radius: 6px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
-            font-weight: bold;
-            transition: background 0.2s;
+            font-weight: 600;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
         }
 
         button:hover {
-            background-color: var(--accent-hover);
+            opacity: 0.8;
         }
 
         .link-list {
             list-style: none;
-            padding: 0;
-            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         .link-list li {
             display: flex;
             justify-content: space-between;
-            background: #2c2c2c;
-            padding: 10px;
-            margin-bottom: 8px;
-            border-radius: 6px;
+            align-items: center;
+            background: var(--bg-base);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
         }
         
         .link-list a {
-            color: var(--success);
+            color: var(--text-primary);
             text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .link-list a:hover {
@@ -171,200 +455,416 @@
 
         .delete-btn {
             background: transparent;
-            color: #ff5252;
-            border: 1px solid #ff5252;
-            padding: 2px 8px;
-            font-size: 0.8em;
+            color: #ef4444;
+            border: none;
+            padding: 4px;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .delete-btn:hover {
-            background: #ff5252;
-            color: white;
+            background: rgba(239, 68, 68, 0.1);
         }
 
-        /* Strategy Box */
-        .strategy-box {
-            background: #2c2c2c;
-            border-left: 4px solid var(--accent);
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 0 6px 6px 0;
-        }
-        
-        .strategy-box h4 {
-            margin: 0 0 5px 0;
-            color: var(--text-main);
+        .delete-btn svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
         }
 
-        @media (max-width: 768px) {
-            .container {
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .strategy-grid {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            header {
+                margin-bottom: 24px;
+            }
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .header-meta {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .input-group {
+                flex-direction: column;
+            }
+            button {
+                width: 100%;
             }
         }
     </style>
 </head>
 <body>
 
-    <div style="text-align: center; margin-bottom: 10px;">
-        <h1>🎯 Pre-Board Command Center</h1>
-        <p style="color: var(--text-muted);">Target: 100% | Strategy: Polish, Simulate, Execute</p>
-    </div>
+    <header>
+        <div class="header-top">
+            <div class="logo-area">
+                <div class="logo-mark">X</div>
+                <h1>Command Center</h1>
+            </div>
+            <div class="header-meta">
+                <span><span class="dot"></span> Pre-Board Mode</span>
+                <span>Target: 98.75%+</span>
+            </div>
+        </div>
+    </header>
 
-    <div class="container">
+    <div class="dashboard-grid">
         
-        <!-- Progress Tracker -->
+        <!-- 1. Revision Tracker -->
         <div class="panel">
-            <h2>📈 Syllabus & Revision Tracker</h2>
-            <p style="font-size: 0.9em; color: var(--text-muted); margin-bottom: 20px;">Check off topics as you finish a "Cold Answer" review or mock test.</p>
+            <div class="panel-header">
+                <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <h2>Revision Progress</h2>
+            </div>
+            <p class="panel-desc">Auto-calculated from your chapter checklists below.</p>
             
-            <div class="progress-item">
-                <div class="progress-label"><span>Hindi (Course A)</span> <span id="hindi-pct">0%</span></div>
-                <div class="progress-bar-bg"><div class="progress-bar-fill" id="hindi-bar"></div></div>
-            </div>
-
-            <div class="progress-item">
-                <div class="progress-label"><span>English</span> <span id="eng-pct">0%</span></div>
-                <div class="progress-bar-bg"><div class="progress-bar-fill" id="eng-bar"></div></div>
-            </div>
-
-            <div class="progress-item">
-                <div class="progress-label"><span>Social Science (SST)</span> <span id="sst-pct">0%</span></div>
-                <div class="progress-bar-bg"><div class="progress-bar-fill" id="sst-bar"></div></div>
-            </div>
-
-            <div class="progress-item">
-                <div class="progress-label"><span>Artificial Intelligence</span> <span id="ai-pct">0%</span></div>
-                <div class="progress-bar-bg"><div class="progress-bar-fill" id="ai-bar"></div></div>
-            </div>
-
-            <div class="progress-item">
-                <div class="progress-label"><span>Science & Maths (Maintenance)</span> <span id="sci-pct">0%</span></div>
-                <div class="progress-bar-bg"><div class="progress-bar-fill" id="sci-bar"></div></div>
+            <div class="progress-group">
+                <div class="progress-item">
+                    <div class="progress-label"><span>Hindi (Course A)</span> <span class="percentage" id="pct-hindi">0%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-hindi"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label"><span>English</span> <span class="percentage" id="pct-eng">0%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-eng"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label"><span>Social Science</span> <span class="percentage" id="pct-sst">0%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-sst"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label"><span>Artificial Intelligence</span> <span class="percentage" id="pct-ai">0%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-ai"></div></div>
+                </div>
             </div>
         </div>
 
-        <!-- Daily Checklist -->
+        <!-- 2. Subject Checklists -->
         <div class="panel">
-            <h2>✅ Daily Action Plan</h2>
-            <p style="font-size: 0.9em; color: var(--text-muted); margin-bottom: 20px;">25-minute focused blocks. Check them off as you go.</p>
+            <div class="panel-header">
+                <svg viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <h2>Syllabus Checklist</h2>
+            </div>
+            <p class="panel-desc">Based on the latest CBSE 2025-26 curriculum. Click a subject to expand.</p>
             
             <div id="checklist-container">
-                <!-- Checklist items injected by JS -->
+                <!-- Injected via JS -->
             </div>
         </div>
 
-        <!-- Strategy Room -->
-        <div class="panel full-width" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-            <div>
-                <h2>🧠 Exam Execution Strategy</h2>
-                <div class="strategy-box">
-                    <h4>1. The 5-Minute Read</h4>
+        <!-- 3. Strategy Room -->
+        <div class="panel">
+            <div class="panel-header">
+                <svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <h2>Execution Strategy</h2>
+            </div>
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <h4>The 5-Minute Read</h4>
                     <p>Read the entire paper first. Mark the questions you know instantly. Start with those to build momentum.</p>
                 </div>
-                <div class="strategy-box">
-                    <h4>2. The Presentation Rule</h4>
-                    <p>At 98%, you lose marks on formatting. Underline keywords, draw margins, box your final answers. Make the examiner's job easy.</p>
+                <div class="strategy-card">
+                    <h4>Presentation Rule</h4>
+                    <p>At 98%, you lose marks on formatting. Underline keywords, draw margins, box your final answers.</p>
                 </div>
-                <div class="strategy-box">
-                    <h4>3. The AI Trap</h4>
-                    <p>In AI, confusion matrix calculations (Precision/Recall/F1) are where people slip. Write the formula down first, then plug in numbers.</p>
+                <div class="strategy-card">
+                    <h4>The AI Trap</h4>
+                    <p>In AI, confusion matrix calculations (Precision/Recall/F1) are where people slip. Write the formula down first.</p>
                 </div>
-                <div class="strategy-box">
-                    <h4>4. The Gap Maintenance</h4>
-                    <p>Dec 22 – Jan 12: Flip your schedule. 80% Maths/Science, 20% reviewing your pre-board mistakes.</p>
+                <div class="strategy-card">
+                    <h4>Gap Maintenance</h4>
+                    <p>Dec 22 – Jan 12: Flip your schedule. 80% Maths/Science, 20% reviewing pre-board mistakes.</p>
                 </div>
+            </div>
+        </div>
+
+        <!-- 4. Study Links -->
+        <div class="panel">
+            <div class="panel-header">
+                <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <h2>Resource Library</h2>
             </div>
             
-            <div>
-                <h2>🔗 Study Material Links</h2>
-                <div class="input-group">
-                    <input type="text" id="link-name" placeholder="Name (e.g., SST PYQs)">
-                    <input type="url" id="link-url" placeholder="URL (https://...)">
-                    <button onclick="addLink()">Add</button>
-                </div>
-                <ul class="link-list" id="link-list">
-                    <!-- Links injected by JS -->
-                </ul>
+            <div class="input-group">
+                <input type="text" id="link-name" placeholder="Resource Name (e.g., SST PYQs)">
+                <input type="url" id="link-url" placeholder="URL (https://...)">
+                <button onclick="addLink()">Add</button>
             </div>
+            <ul class="link-list" id="link-list">
+                <!-- Injected via JS -->
+            </ul>
         </div>
 
     </div>
 
     <script>
-        // --- Data State ---
-        const defaultData = {
-            checklists: [
-                { id: 'c1', text: 'Dec 6: Hindi Grammar (Timed 25 mins)', completed: false },
-                { id: 'c2', text: 'Dec 7: English Writing (Cold 45 mins)', completed: false },
-                { id: 'c3', text: 'Dec 8: SST History Maps (25 mins)', completed: false },
-                { id: 'c4', text: 'Dec 9: AI Confusion Matrix Math (25 mins)', completed: false },
-                { id: 'c5', text: 'Dec 10: Hindi Full Mock (Timed)', completed: false },
-                { id: 'c6', text: 'Dec 11: English Full Mock (Timed)', completed: false },
-                { id: 'c7', text: 'Dec 12: Review all pre-board mistakes', completed: false },
-                { id: 'c8', text: 'Dec 13: Pack bag, sleep early', completed: false }
-            ],
-            links: [
-                { id: 'l1', name: 'CBSE Sample Papers', url: 'http://cbseacademic.nic.in/SQP_CLASSX_2023-24.html' }
-            ],
-            progress: {
-                hindi: 0, eng: 0, sst: 0, ai: 0, sci: 0
+        // --- Data State (CBSE 2025-26 Syllabus) ---
+        const syllabus = {
+            hindi: {
+                name: "Hindi (Course A)",
+                books: [
+                    {
+                        title: "क्षितिज भाग-2 (Kshitij)",
+                        chapters: [
+                            "काव्य खंड: पद (सूरदास)", "काव्य खंड: राम-लक्ष्मण-परशुराम संवाद", "काव्य खंड: साखियाँ और सबद", "काव्य खंड: यह दंतुरित मुस्कान और फसल", "काव्य खंड: टोपी शुक्ला", "काव्य खंड: आत्मत्राण", "काव्य खंड: उत्साह और अट नहीं रही",
+                            "गद्य खंड: बालगोबिन भगत", "गद्य खंड: गिरगिट", "गद्य खंड: स्पर्श", "गद्य खंड: नेताजी का चश्मा", "गद्य खंड: डायरी का एक पन्ना", "गद्य खंड: तितली", "गद्य खंड: मैं क्यों लिखता हूँ"
+                        ]
+                    },
+                    {
+                        title: "कृतिका भाग-2 (Kritika)",
+                        chapters: [
+                            "माता का अँचल", "साना – साना हाथ जोड़ि...", "मैं क्यों लिखता हूँ"
+                        ]
+                    },
+                    {
+                        title: "व्याकरण और रचनात्मक लेखन",
+                        chapters: [
+                            "व्याकरण: शब्द निर्माण (उपसर्ग, प्रत्यय, संधि, समास)", "व्याकरण: पद परिचय", "व्याकरण: वाक्य भेद", "व्याकरण: अलंकार", "व्याकरण: मुहावरे और लोकोक्तियाँ",
+                            "लेखन: अनुच्छेद लेखन", "लेखन: पत्र लेखन (औपचारिक/अनौपचारिक)", "लेखन: ई-मेल / सूचना लेखन"
+                        ]
+                    }
+                ]
+            },
+            eng: {
+                name: "English",
+                books: [
+                    {
+                        title: "First Flight (Prose)",
+                        chapters: [
+                            "A Letter to God", "Nelson Mandela: Long Walk to Freedom", "Two Stories about Flying", "From the Diary of Anne Frank", "Glimpses of India", "Mijbil the Otter", "Madam Rides the Bus", "The Sermon at Benares", "The Proposal (Play)"
+                        ]
+                    },
+                    {
+                        title: "First Flight (Poems)",
+                        chapters: [
+                            "Dust of Snow", "Fire and Ice", "A Tiger in the Zoo", "How to Tell Wild Animals", "The Ball Poem", "Amanda!", "The Trees", "Fog", "The Tale of Custard the Dragon", "For Anne Gregory"
+                        ]
+                    },
+                    {
+                        title: "Footprints Without Feet",
+                        chapters: [
+                            "A Triumph of Surgery", "The Thief's Story", "The Midnight Visitor", "A Question of Trust", "Footprints Without Feet", "The Making of a Scientist", "The Necklace", "Bholi", "The Book that Saved the Earth"
+                        ]
+                    },
+                    {
+                        title: "Writing & Grammar",
+                        chapters: [
+                            "Writing: Formal Letter", "Writing: Analytical Paragraph", "Grammar: Tenses", "Grammar: Modals", "Grammar: Subject-Verb Concord", "Grammar: Reported Speech", "Grammar: Determiners"
+                        ]
+                    }
+                ]
+            },
+            sst: {
+                name: "Social Science",
+                books: [
+                    {
+                        title: "History (India and the Contemporary World - II)",
+                        chapters: [
+                            "The Rise of Nationalism in Europe", "Nationalism in India", "The Making of a Global World", "The Age of Industrialisation", "Print Culture and the Modern World"
+                        ]
+                    },
+                    {
+                        title: "Geography (Contemporary India - II)",
+                        chapters: [
+                            "Resources and Development", "Forest and Wildlife Resources", "Water Resources", "Agriculture", "Minerals and Energy Resources", "Manufacturing Industries", "Lifelines of National Economy"
+                        ]
+                    },
+                    {
+                        title: "Political Science (Democratic Politics - II)",
+                        chapters: [
+                            "Power Sharing", "Federalism", "Gender, Religion and Caste", "Political Parties", "Outcomes of Democracy"
+                        ]
+                    },
+                    {
+                        title: "Economics (Understanding Economic Development)",
+                        chapters: [
+                            "Development", "Sectors of the Indian Economy", "Money and Credit", "Globalisation and the Indian Economy", "Consumer Rights"
+                        ]
+                    }
+                ]
+            },
+            ai: {
+                name: "Artificial Intelligence (417)",
+                books: [
+                    {
+                        title: "Part A: Employability Skills",
+                        chapters: [
+                            "Communication Skills-II", "Self-Management Skills-II", "ICT Skills-II", "Entrepreneurial Skills-II", "Green Skills-II"
+                        ]
+                    },
+                    {
+                        title: "Part B: Subject Specific Skills",
+                        chapters: [
+                            "Unit 1: Revisiting AI Project Cycle & Ethical Frameworks", "Unit 2: Advanced Concepts of Modeling in AI", "Unit 3: Evaluating Models (Confusion Matrix)", "Unit 4: Statistical Data (Practical)", "Unit 5: Computer Vision", "Unit 6: Natural Language Processing (NLP)", "Unit 7: Advance Python (Practical)"
+                        ]
+                    }
+                ]
             }
         };
 
-        // Load from LocalStorage
-        let state = JSON.parse(localStorage.getItem('preboardTracker')) || defaultData;
+        const defaultLinks = [
+            { id: 'l1', name: 'CBSE Sample Papers', url: 'http://cbseacademic.nic.in/SQP_CLASSX_2023-24.html' }
+        ];
+
+        // Load state
+        let state = JSON.parse(localStorage.getItem('preboardTrackerV3')) || {
+            progress: { hindi: [], eng: [], sst: [], ai: [] },
+            links: defaultLinks
+        };
 
         function saveState() {
-            localStorage.setItem('preboardTracker', JSON.stringify(state));
+            localStorage.setItem('preboardTrackerV3', JSON.stringify(state));
         }
 
         // --- Render Functions ---
         function renderChecklists() {
             const container = document.getElementById('checklist-container');
             container.innerHTML = '';
-            
-            state.checklists.forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'checklist-item';
-                div.innerHTML = `
-                    <input type="checkbox" ${item.completed ? 'checked' : ''} onchange="toggleChecklist('${item.id}')">
-                    <label style="${item.completed ? 'text-decoration: line-through; color: var(--text-muted)' : ''}">${item.text}</label>
+
+            Object.keys(syllabus).forEach(subKey => {
+                const sub = syllabus[subKey];
+                const subDiv = document.createElement('div');
+                subDiv.className = 'subject-section';
+                
+                // Header
+                const header = document.createElement('div');
+                header.className = 'subject-header';
+                header.onclick = () => {
+                    subDiv.classList.toggle('open');
+                };
+                header.innerHTML = `
+                    <div class="subject-title">
+                        ${sub.name}
+                        <span class="subject-progress-mini" id="mini-${subKey}">0%</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
                 `;
-                container.appendChild(div);
+
+                // Content
+                const content = document.createElement('div');
+                content.className = 'subject-content';
+                const chapterList = document.createElement('div');
+                chapterList.className = 'chapter-list';
+
+                sub.books.forEach(book => {
+                    // Book Title
+                    const bookTitle = document.createElement('div');
+                    bookTitle.style.fontSize = '0.75rem';
+                    bookTitle.style.fontWeight = '700';
+                    bookTitle.style.color = 'var(--text-tertiary)';
+                    bookTitle.style.marginTop = '12px';
+                    bookTitle.style.marginBottom = '4px';
+                    bookTitle.style.textTransform = 'uppercase';
+                    bookTitle.style.letterSpacing = '0.05em';
+                    bookTitle.innerText = book.title;
+                    chapterList.appendChild(bookTitle);
+
+                    // Chapters
+                    book.chapters.forEach(chapter => {
+                        const itemDiv = document.createElement('div');
+                        itemDiv.className = 'chapter-item';
+                        
+                        const isChecked = state.progress[subKey].includes(chapter);
+                        
+                        itemDiv.innerHTML = `
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} data-sub="${subKey}" data-chapter="${chapter}">
+                            <label>${chapter}</label>
+                        `;
+                        
+                        // Click handler
+                        itemDiv.onclick = (e) => {
+                            if (e.target.tagName !== 'INPUT') {
+                                const cb = itemDiv.querySelector('input');
+                                cb.checked = !cb.checked;
+                            }
+                            toggleChapter(subKey, chapter);
+                        };
+
+                        chapterList.appendChild(itemDiv);
+                    });
+                });
+
+                content.appendChild(chapterList);
+                subDiv.appendChild(header);
+                subDiv.appendChild(content);
+                container.appendChild(subDiv);
             });
+
+            // Open first subject by default
+            const firstSec = container.querySelector('.subject-section');
+            if (firstSec) firstSec.classList.add('open');
         }
 
         function renderLinks() {
             const list = document.getElementById('link-list');
             list.innerHTML = '';
             
+            if (state.links.length === 0) {
+                list.innerHTML = '<li style="justify-content:center; color:var(--text-tertiary); font-size:0.8rem; border-style:dashed;">No resources saved yet.</li>';
+                return;
+            }
+
             state.links.forEach(link => {
                 const li = document.createElement('li');
                 li.innerHTML = `
-                    <a href="${link.url}" target="_blank">${link.name}</a>
-                    <button class="delete-btn" onclick="deleteLink('${link.id}')">X</button>
+                    <a href="${link.url}" target="_blank">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        ${link.name}
+                    </a>
+                    <button class="delete-btn" onclick="deleteLink('${link.id}')" title="Delete">
+                        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                    </button>
                 `;
                 list.appendChild(li);
             });
         }
 
         function renderProgress() {
-            const subjects = ['hindi', 'eng', 'sst', 'ai', 'sci'];
-            subjects.forEach(sub => {
-                const val = state.progress[sub] || 0;
-                document.getElementById(`${sub}-bar`).style.width = `${val}%`;
-                document.getElementById(`${sub}-pct`).innerText = `${val}%`;
+            Object.keys(syllabus).forEach(subKey => {
+                const totalChapters = syllabus[subKey].books.reduce((acc, book) => acc + book.chapters.length, 0);
+                const completed = state.progress[subKey].length;
+                const pct = Math.round((completed / totalChapters) * 100) || 0;
+
+                // Update main bars
+                const bar = document.getElementById(`bar-${subKey}`);
+                const pctText = document.getElementById(`pct-${subKey}`);
+                if (bar) bar.style.width = `${pct}%`;
+                if (pctText) pctText.innerText = `${pct}%`;
+
+                // Update mini labels in accordions
+                const mini = document.getElementById(`mini-${subKey}`);
+                if (mini) mini.innerText = `${pct}%`;
             });
         }
 
-        // --- Interaction Functions ---
-        function toggleChecklist(id) {
-            const item = state.checklists.find(c => c.id === id);
-            if (item) {
-                item.completed = !item.completed;
-                saveState();
-                renderChecklists();
+        // --- Interaction ---
+        function toggleChapter(subKey, chapter) {
+            const arr = state.progress[subKey];
+            const index = arr.indexOf(chapter);
+            
+            if (index > -1) {
+                arr.splice(index, 1); // Uncheck
+            } else {
+                arr.push(chapter); // Check
             }
+            
+            saveState();
+            renderProgress();
         }
 
         function addLink() {
@@ -382,8 +882,6 @@
                 urlInput.value = '';
                 saveState();
                 renderLinks();
-            } else {
-                alert('Please enter both a name and a URL.');
             }
         }
 
@@ -393,25 +891,10 @@
             renderLinks();
         }
 
-        // For this demo, clicking on the progress bars manually increases them by 10% 
-        // (In a real app, you'd link this to the checklist or a separate form)
-        document.querySelectorAll('.progress-bar-bg').forEach((bar, index) => {
-            bar.addEventListener('click', () => {
-                const subjects = ['hindi', 'eng', 'sst', 'ai', 'sci'];
-                const sub = subjects[index];
-                if (state.progress[sub] < 100) {
-                    state.progress[sub] = Math.min(100, state.progress[sub] + 10);
-                    saveState();
-                    renderProgress();
-                }
-            });
-        });
-
         // --- Init ---
         renderChecklists();
         renderLinks();
         renderProgress();
-
     </script>
 </body>
 </html>
