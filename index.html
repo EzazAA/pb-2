@@ -121,14 +121,42 @@
 
         .header-meta {
             display: flex;
-            gap: 20px;
+            gap: 16px;
             font-size: 0.8rem;
             color: var(--text-secondary);
             font-weight: 500;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
         .header-meta span { display: flex; align-items: center; gap: 6px; }
         .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+
+        /* Overall Progress Badge */
+        .overall-badge {
+            background: rgba(201, 169, 98, 0.1);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .overall-badge svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .overall-badge strong {
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            margin-left: 2px;
+        }
 
         /* Hero Section */
         .hero {
@@ -352,7 +380,7 @@
             body { padding: 12px 12px 40px; }
             header { padding: 16px; top: 12px; }
             .header-top { flex-direction: column; align-items: flex-start; gap: 10px; }
-            .header-meta { flex-direction: column; gap: 4px; }
+            .header-meta { flex-direction: column; gap: 4px; align-items: flex-start; }
             .input-group { flex-direction: column; }
             button { width: 100%; }
             .data-controls { flex-wrap: wrap; gap: 6px; }
@@ -373,7 +401,11 @@
                 <h1>Command Center</h1>
             </div>
             <div class="header-meta">
-                <span><span class="dot"></span> Local Storage Active</span>
+                <span class="overall-badge" id="overall-badge">
+                    <svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                    Overall: <strong id="overall-pct">0%</strong>
+                </span>
+                <span><span class="dot"></span> Saved Locally</span>
                 <span>Target: 98.75%+</span>
             </div>
         </div>
@@ -393,9 +425,9 @@
         <div class="panel">
             <div class="panel-header">
                 <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-                <h2>Revision Progress</h2>
+                <h2>Subject Breakdown</h2>
             </div>
-            <p class="panel-desc">Auto-calculated from checklists.</p>
+            <p class="panel-desc">Individual progress by subject.</p>
             
             <div class="progress-group">
                 <div class="progress-item">
@@ -535,7 +567,6 @@
 
         function loadMotivation() {
             const day = new Date().getDate();
-            // Ensure Day 1 maps to Index 0
             const todayIndex = (day - 1) % motivationData.length;
             const todayData = motivationData[todayIndex];
 
@@ -772,7 +803,6 @@
 
             state.links.forEach(link => {
                 const li = document.createElement('li');
-                // Sanitize link name and URL just in case
                 const safeName = link.name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
                 li.innerHTML = `
                     <a href="${link.url}" target="_blank" rel="noopener noreferrer">
@@ -788,9 +818,16 @@
         }
 
         function renderProgress() {
+            let totalOverallChapters = 0;
+            let completedOverallChapters = 0;
+
             Object.keys(syllabus).forEach(subKey => {
                 const totalChapters = syllabus[subKey].books.reduce((acc, book) => acc + book.chapters.length, 0);
                 const completed = state.progress[subKey] ? state.progress[subKey].length : 0;
+                
+                totalOverallChapters += totalChapters;
+                completedOverallChapters += completed;
+
                 const pct = Math.round((completed / totalChapters) * 100) || 0;
 
                 const bar = document.getElementById(`bar-${subKey}`);
@@ -801,6 +838,26 @@
                 const mini = document.getElementById(`mini-${subKey}`);
                 if (mini) mini.innerText = `${pct}%`;
             });
+
+            // Calculate and update Overall Progress
+            const overallPct = Math.round((completedOverallChapters / totalOverallChapters) * 100) || 0;
+            const overallEl = document.getElementById('overall-pct');
+            const overallBadge = document.getElementById('overall-badge');
+            
+            if (overallEl) overallEl.innerText = `${overallPct}%`;
+
+            // Make the badge green if 100% completed
+            if (overallPct === 100) {
+                overallBadge.style.background = 'var(--accent-green)';
+                overallBadge.style.borderColor = 'var(--accent-green)';
+                overallBadge.style.color = 'var(--bg-base)';
+                overallBadge.querySelector('strong').style.color = 'var(--bg-base)';
+            } else {
+                overallBadge.style.background = 'rgba(201, 169, 98, 0.1)';
+                overallBadge.style.borderColor = 'rgba(201, 169, 98, 0.3)';
+                overallBadge.style.color = 'var(--accent-gold)';
+                overallBadge.querySelector('strong').style.color = 'var(--text-primary)';
+            }
         }
 
         // --- Interaction ---
@@ -836,7 +893,6 @@
                 saveState();
                 renderLinks();
             } else {
-                // Simple visual cue for empty inputs
                 if(!name) nameInput.style.borderColor = 'var(--accent-fire)';
                 if(!url) urlInput.style.borderColor = 'var(--accent-fire)';
                 setTimeout(() => {
@@ -874,7 +930,6 @@
             reader.onload = function(e) {
                 try {
                     const importedData = JSON.parse(e.target.result);
-                    // Deeper validation
                     if (importedData && typeof importedData === 'object' && importedData.progress && importedData.links) {
                         state = importedData;
                         saveState();
