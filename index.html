@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBSE Pre-Board Command Center</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #bb86fc;
+            --accent-hover: #9a67ea;
+            --success: #03dac6;
+            --border: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Progress Bars */
+        .progress-item {
+            margin-bottom: 15px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .progress-bar-bg {
+            background-color: #333;
+            border-radius: 8px;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Checklists */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--accent);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .date-badge {
+            background-color: var(--accent);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Links & Forms */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"], input[type="url"], select {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background-color: #2c2c2c;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        button {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .link-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .link-list li {
+            display: flex;
+            justify-content: space-between;
+            background: #2c2c2c;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+        
+        .link-list a {
+            color: var(--success);
+            text-decoration: none;
+        }
+
+        .link-list a:hover {
+            text-decoration: underline;
+        }
+
+        .delete-btn {
+            background: transparent;
+            color: #ff5252;
+            border: 1px solid #ff5252;
+            padding: 2px 8px;
+            font-size: 0.8em;
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+            color: white;
+        }
+
+        /* Strategy Box */
+        .strategy-box {
+            background: #2c2c2c;
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .strategy-box h4 {
+            margin: 0 0 5px 0;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div style="text-align: center; margin-bottom: 10px;">
+        <h1>🎯 Pre-Board Command Center</h1>
+        <p style="color: var(--text-muted);">Target: 100% | Strategy: Polish, Simulate, Execute</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- Progress Tracker -->
+        <div class="panel">
+            <h2>📈 Syllabus & Revision Tracker</h2>
+            <p style="font-size: 0.9em; color: var(--text-muted); margin-bottom: 20px;">Check off topics as you finish a "Cold Answer" review or mock test.</p>
+            
+            <div class="progress-item">
+                <div class="progress-label"><span>Hindi (Course A)</span> <span id="hindi-pct">0%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="hindi-bar"></div></div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-label"><span>English</span> <span id="eng-pct">0%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="eng-bar"></div></div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-label"><span>Social Science (SST)</span> <span id="sst-pct">0%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="sst-bar"></div></div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-label"><span>Artificial Intelligence</span> <span id="ai-pct">0%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="ai-bar"></div></div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-label"><span>Science & Maths (Maintenance)</span> <span id="sci-pct">0%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="sci-bar"></div></div>
+            </div>
+        </div>
+
+        <!-- Daily Checklist -->
+        <div class="panel">
+            <h2>✅ Daily Action Plan</h2>
+            <p style="font-size: 0.9em; color: var(--text-muted); margin-bottom: 20px;">25-minute focused blocks. Check them off as you go.</p>
+            
+            <div id="checklist-container">
+                <!-- Checklist items injected by JS -->
+            </div>
+        </div>
+
+        <!-- Strategy Room -->
+        <div class="panel full-width" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <h2>🧠 Exam Execution Strategy</h2>
+                <div class="strategy-box">
+                    <h4>1. The 5-Minute Read</h4>
+                    <p>Read the entire paper first. Mark the questions you know instantly. Start with those to build momentum.</p>
+                </div>
+                <div class="strategy-box">
+                    <h4>2. The Presentation Rule</h4>
+                    <p>At 98%, you lose marks on formatting. Underline keywords, draw margins, box your final answers. Make the examiner's job easy.</p>
+                </div>
+                <div class="strategy-box">
+                    <h4>3. The AI Trap</h4>
+                    <p>In AI, confusion matrix calculations (Precision/Recall/F1) are where people slip. Write the formula down first, then plug in numbers.</p>
+                </div>
+                <div class="strategy-box">
+                    <h4>4. The Gap Maintenance</h4>
+                    <p>Dec 22 – Jan 12: Flip your schedule. 80% Maths/Science, 20% reviewing your pre-board mistakes.</p>
+                </div>
+            </div>
+            
+            <div>
+                <h2>🔗 Study Material Links</h2>
+                <div class="input-group">
+                    <input type="text" id="link-name" placeholder="Name (e.g., SST PYQs)">
+                    <input type="url" id="link-url" placeholder="URL (https://...)">
+                    <button onclick="addLink()">Add</button>
+                </div>
+                <ul class="link-list" id="link-list">
+                    <!-- Links injected by JS -->
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Data State ---
+        const defaultData = {
+            checklists: [
+                { id: 'c1', text: 'Dec 6: Hindi Grammar (Timed 25 mins)', completed: false },
+                { id: 'c2', text: 'Dec 7: English Writing (Cold 45 mins)', completed: false },
+                { id: 'c3', text: 'Dec 8: SST History Maps (25 mins)', completed: false },
+                { id: 'c4', text: 'Dec 9: AI Confusion Matrix Math (25 mins)', completed: false },
+                { id: 'c5', text: 'Dec 10: Hindi Full Mock (Timed)', completed: false },
+                { id: 'c6', text: 'Dec 11: English Full Mock (Timed)', completed: false },
+                { id: 'c7', text: 'Dec 12: Review all pre-board mistakes', completed: false },
+                { id: 'c8', text: 'Dec 13: Pack bag, sleep early', completed: false }
+            ],
+            links: [
+                { id: 'l1', name: 'CBSE Sample Papers', url: 'http://cbseacademic.nic.in/SQP_CLASSX_2023-24.html' }
+            ],
+            progress: {
+                hindi: 0, eng: 0, sst: 0, ai: 0, sci: 0
+            }
+        };
+
+        // Load from LocalStorage
+        let state = JSON.parse(localStorage.getItem('preboardTracker')) || defaultData;
+
+        function saveState() {
+            localStorage.setItem('preboardTracker', JSON.stringify(state));
+        }
+
+        // --- Render Functions ---
+        function renderChecklists() {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+            
+            state.checklists.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'checklist-item';
+                div.innerHTML = `
+                    <input type="checkbox" ${item.completed ? 'checked' : ''} onchange="toggleChecklist('${item.id}')">
+                    <label style="${item.completed ? 'text-decoration: line-through; color: var(--text-muted)' : ''}">${item.text}</label>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderLinks() {
+            const list = document.getElementById('link-list');
+            list.innerHTML = '';
+            
+            state.links.forEach(link => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <a href="${link.url}" target="_blank">${link.name}</a>
+                    <button class="delete-btn" onclick="deleteLink('${link.id}')">X</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function renderProgress() {
+            const subjects = ['hindi', 'eng', 'sst', 'ai', 'sci'];
+            subjects.forEach(sub => {
+                const val = state.progress[sub] || 0;
+                document.getElementById(`${sub}-bar`).style.width = `${val}%`;
+                document.getElementById(`${sub}-pct`).innerText = `${val}%`;
+            });
+        }
+
+        // --- Interaction Functions ---
+        function toggleChecklist(id) {
+            const item = state.checklists.find(c => c.id === id);
+            if (item) {
+                item.completed = !item.completed;
+                saveState();
+                renderChecklists();
+            }
+        }
+
+        function addLink() {
+            const nameInput = document.getElementById('link-name');
+            const urlInput = document.getElementById('link-url');
+            const name = nameInput.value.trim();
+            let url = urlInput.value.trim();
+
+            if (name && url) {
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    url = 'https://' + url;
+                }
+                state.links.push({ id: 'l' + Date.now(), name: name, url: url });
+                nameInput.value = '';
+                urlInput.value = '';
+                saveState();
+                renderLinks();
+            } else {
+                alert('Please enter both a name and a URL.');
+            }
+        }
+
+        function deleteLink(id) {
+            state.links = state.links.filter(l => l.id !== id);
+            saveState();
+            renderLinks();
+        }
+
+        // For this demo, clicking on the progress bars manually increases them by 10% 
+        // (In a real app, you'd link this to the checklist or a separate form)
+        document.querySelectorAll('.progress-bar-bg').forEach((bar, index) => {
+            bar.addEventListener('click', () => {
+                const subjects = ['hindi', 'eng', 'sst', 'ai', 'sci'];
+                const sub = subjects[index];
+                if (state.progress[sub] < 100) {
+                    state.progress[sub] = Math.min(100, state.progress[sub] + 10);
+                    saveState();
+                    renderProgress();
+                }
+            });
+        });
+
+        // --- Init ---
+        renderChecklists();
+        renderLinks();
+        renderProgress();
+
+    </script>
+</body>
+</html>
